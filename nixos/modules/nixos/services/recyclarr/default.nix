@@ -18,12 +18,10 @@ let
   host = "${app}" + (if cfg.dev then "-dev" else "");
   url = "${host}.${config.networking.domain}";
 
-  recyclarrNix = {
-    sonarr = import ./sonarr.nix;
-    radarr = import ./radarr.nix;
-  };
-  # recyclarrYaml = (pkgs.formats.yaml { }).generate "recyclarr.yml" (recyclarrNix);
-  recyclarrYaml = pkgs.writeTextFile { name = "config.yml"; text = builtins.readFile ./config.yml; };
+  # Plain YAML, not pkgs.formats.yaml: the api_key fields use recyclarr's `!env_var` tag,
+  # which the Nix generator can't emit. The keys come from the sops env file, so nothing
+  # here is secret.
+  recyclarrYaml = ./config.yml;
 in
 {
   options.mySystem.${category}.${app} =
@@ -68,9 +66,9 @@ in
   config = mkIf cfg.enable {
 
     ## Secrets
-    ## env files MUST be in format
-    ## VAR="derp"
-    ## not VAR=derp
+    ## Read by podman --env-file, which keeps quotes literally, so this MUST be
+    ## VAR=derp
+    ## not VAR="derp"
     sops.secrets."${category}/${app}/env" = {
       sopsFile = ./secrets.sops.yaml;
       owner = user;
@@ -86,19 +84,25 @@ in
     systemd.services."recyclarr" =
 
       {
+        # The 9.x image runs a long-lived server and refuses CLI arguments. Calling the CLI
+        # directly with no server address makes it start a temporary server for this one
+        # sync, which needs no API key. The image sets the address, hence the unsetenv.
+        # /config holds recyclarr's state; the store config is mounted over recyclarr.yml.
         script = ''
           ${pkgs.podman}/bin/podman run --rm \
           --user 568:568 \
-          -v ${config.sops.secrets."${category}/${app}/env".path}:/config/recyclarr.yml:ro \
-          -v ${appFolder}:/data:rw \
+          --unsetenv RECYCLARR_SERVER_URL \
+          --entrypoint recyclarr \
+          --env-file ${config.sops.secrets."${category}/${app}/env".path} \
+          -v ${appFolder}:/config:rw \
+          -v ${recyclarrYaml}:/config/recyclarr.yml:ro \
           ${image} \
           sync \
-          -c /config/recyclarr.yml \
-          --app-data /data \
-          -d
+          --log debug
         '';
         path = [ pkgs.podman ];
         requires = [ "sonarr.service" "radarr.service" ];
+        after = [ "sonarr.service" "radarr.service" ];
         startAt = "daily";
 
       };
