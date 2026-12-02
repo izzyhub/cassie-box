@@ -9,7 +9,7 @@ let
   app = "maintainerr";
   category = "services";
   description = "Plex content manager";
-  image = "ghcr.io/jorenn92/maintainerr:2.19.0@sha256:c2fca749ca2156d1dc3def60b5003a1900895dec0cc9561166dd403868566e64";
+  image = "ghcr.io/maintainerr/maintainerr:3.33.0@sha256:124b53cfec9c17dae03a69243b0a2e7b6de740150112b5210b784ce8fa0a2852";
   user = "568"; #string
   group = "568"; #string
   port = 6246; #int
