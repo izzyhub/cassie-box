@@ -9,7 +9,7 @@ let
   app = "changedetection";
   category = "services";
   description = "Website monitoring";
-  image = "ghcr.io/dgtlmoon/changedetection.io:0.71.1@sha256:cfd943bbd0f0557e4e244b7aa5e9e788d9bc63262ab04e8b577281edfaf5481a";
+  image = "ghcr.io/dgtlmoon/changedetection.io:0.71.3@sha256:44a0cf5e8dfd1d003fb4d08c7a58013868ea039e32d130d315e9474f494a1c46";
   user = "kah"; #string
   group = "kah"; #string
   port = 5000; #int
