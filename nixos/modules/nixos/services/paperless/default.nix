@@ -181,7 +181,7 @@ in
         ];
       };
       tika = {
-        image = "apache/tika:4.2.0@sha256:c33c3cf12f4e845463302db469d2e7c723b9be1385a6eee5e79bf1e179bd31da";
+        image = "apache/tika:4.3.0@sha256:b7dbabfcec95daaccd79767dde0853a49443d870c9468af04f42bae79f0cbaaa";
         ports = [
           "127.0.0.1:${tikaPort}:9998"
         ];
