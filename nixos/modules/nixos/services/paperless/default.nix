@@ -174,7 +174,7 @@ in
     virtualisation.oci-containers.containers = {
       gotenberg = {
         user = "gotenberg:gotenberg";
-        image = "gotenberg/gotenberg:9.13.0@sha256:5365650fad7b5e49bdff05b4a07486c64131c889008b0799a578c05132cded1f";
+        image = "gotenberg/gotenberg:9.13.1@sha256:1db41e6e3eac27763dac818a9fe8c8f7be5bc1d84663326a3aac7e1b5a500d5a";
         cmd = [ "gotenberg" "--chromium-disable-javascript=true" "--chromium-allow-list=file:///tmp/.*" ];
         ports = [
           "127.0.0.1:${gotenbergPort}:3000"
