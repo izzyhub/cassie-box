@@ -6,7 +6,7 @@
 with lib;
 let
   app = "sabnzbd";
-  image = "ghcr.io/home-operations/sabnzbd:5.1@sha256:07790a7829201d9ea302e8b862078beac4b1a07003fe8359e3f069b6bcd84a95";
+  image = "ghcr.io/home-operations/sabnzbd:5.2@sha256:a106407913a5dd3a9660ff11ea5b3c621db1ad9f5b2508ffe8a780c49d61c0bf";
   user = "kah"; #string
   group = "kah"; #string
   port = 8989; #int
