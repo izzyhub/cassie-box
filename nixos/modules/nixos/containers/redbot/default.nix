@@ -9,7 +9,7 @@ let
   app = "redbot";
   category = "services";
   description = "Discord bot";
-  image = "phasecorex/red-discordbot:core-audio@sha256:25021cc0405d8a44c490086907cda3817941392ca77fa0f4a70232c576015dc5";
+  image = "phasecorex/red-discordbot:core-audio@sha256:e3eff210ca146013b3739ca32a5c9bb547210146d14c26b1c61f446c783fc361";
   user = "568"; #string
   group = "568"; #string
   # port = ; #int
