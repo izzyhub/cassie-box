@@ -9,7 +9,7 @@ let
   app = "recyclarr";
   category = "services";
   description = "TRaSH guides sync";
-  image = "ghcr.io/recyclarr/recyclarr:9.1.0@sha256:9a8e76ffcb852de5328606d359fc5aef09112531ffa701266a31d16e2870d521";
+  image = "ghcr.io/recyclarr/recyclarr:9.2.0@sha256:74a1704e02d10c27f2fe561302e455e10f9f338c8981e310604d47a57b849333";
   user = "kah"; #string
   group = "kah"; #string
   port = 8000; #int
