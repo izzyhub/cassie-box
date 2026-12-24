@@ -502,11 +502,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1797983699,
-        "narHash": "sha256-Rxz+wSIw+BOf/4zd47CH/AAEw6HD2FSUAyWWJwiN7kI=",
+        "lastModified": 1798069572,
+        "narHash": "sha256-qycpAzyl0SZPkH9MyYREzY+9vM4Y6pN9YYVz/4MCE5A=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "04c8e60794ca3116a49a5d5c494abd17477d4a37",
+        "rev": "2d974b73c8a3fa07cfb082462b3e4798dc44256b",
         "type": "github"
       },
       "original": {
