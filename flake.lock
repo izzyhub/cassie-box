@@ -8,11 +8,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797235080,
-        "narHash": "sha256-ircNfcO7ZKm/8i9a83WixxPwKOT/D7qQAYUD+Bgas3I=",
+        "lastModified": 1798491880,
+        "narHash": "sha256-+sSxUZBFiZ/epUYmh9O7yn9n6W25r1ccKefBVZ6DaJs=",
         "ref": "refs/heads/main",
-        "rev": "3159175b2f6e8db5d21b840bcb9be893aad32842",
-        "revCount": 253,
+        "rev": "bb8905269ab7deba623fdbe3b725653d2a747ac7",
+        "revCount": 268,
         "type": "git",
         "url": "https://gitea.izzys.place/izzy/boat-ray"
       },
@@ -466,11 +466,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1798067562,
-        "narHash": "sha256-A6OQcR0uixYqRPYj4NhukmyBaryzfQWWkq9LRHEUMyI=",
+        "lastModified": 1798352416,
+        "narHash": "sha256-e0jogXX42wvpUDI79vi/0GgBs1K/xAJu6daHdp/55ac=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "90465a9eff07498f9617c2a97f2a048a421ea0e7",
+        "rev": "505a3d0ea1cff0c36bfe65abd7497257969d9071",
         "type": "github"
       },
       "original": {
@@ -502,11 +502,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1798415597,
-        "narHash": "sha256-mftde5pLvZCVzCJfmvVuir+TZY9X/ZWjZUG1lEk6nW0=",
+        "lastModified": 1798502149,
+        "narHash": "sha256-SusxkzM/JBv2V8EZbVhNUXVSNMMTZcEPvZv7IchNJL4=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "d0c67650f96888976415b9fb83ead1c1d5f75c6e",
+        "rev": "3b01e615edf5b9a094f9bad1f9b56dd9459fcf24",
         "type": "github"
       },
       "original": {
